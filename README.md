@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/tzb0w0/komari/main/install.sh | bas
 **国内服务器（GitCode 源，直连无需代理）**：
 
 ```bash
-curl -fsSL https://gitcode.com/tzb/komari/raw/main/install.sh | bash -s -- --source gitcode
+curl -fsSL https://gitcode.com/tzb/komari/releases/download/v0.3.8/install-gitcode.sh | bash -s -- --source gitcode
 ```
 
 GitCode 镜像仓库：服务端 <https://gitcode.com/tzb/komari>、探针 <https://gitcode.com/tzb/komari-agent>，发布资产与 GitHub 同步（Linux amd64 / arm64）。镜像源可用 `--source gitcode` 切换，默认仍为 GitHub。
@@ -154,7 +154,7 @@ curl -fsSL https://raw.githubusercontent.com/tzb0w0/komari-agent/main/install.sh
 国内机器改用 GitCode 源（脚本与二进制都走 GitCode）：
 
 ```bash
-curl -fsSL https://gitcode.com/tzb/komari-agent/raw/main/install.sh | bash -s -- \
+curl -fsSL https://gitcode.com/tzb/komari-agent/releases/download/v0.3.0-fork/install-agent-gitcode.sh | bash -s -- \
   --install-source gitcode -e http://<面板IP>:25774 --auto-discovery "<自动发现密钥>"
 ```
 

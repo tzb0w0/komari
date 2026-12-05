@@ -65,7 +65,10 @@ if [ "$SOURCE" = "gitcode" ] && [ "$VERSION" = "latest" ]; then
     info "GitCode 最新版本：${VERSION}"
 fi
 
-if [ "$VERSION" = "latest" ]; then
+if [ "$SOURCE" = "gitcode" ]; then
+    # GitCode 侧上传带宽有限，仓库里放的是 .gz，下载后解压
+    DL="${BASE}/${REPO}/releases/download/${VERSION}/komari-linux-${ARCH}.gz"
+elif [ "$VERSION" = "latest" ]; then
     DL="${BASE}/${REPO}/releases/latest/download/komari-linux-${ARCH}"
 else
     DL="${BASE}/${REPO}/releases/download/${VERSION}/komari-linux-${ARCH}"
@@ -82,8 +85,16 @@ mkdir -p "$INSTALL_DIR"
 TMP="$(mktemp "${INSTALL_DIR}/.komari.download.XXXXXX")"
 trap 'rm -f "$TMP"' EXIT
 info "下载 ${DL}"
-curl -fL --progress-bar -o "$TMP" "$DL" || die "下载失败，请检查网络或版本号。"
-[ -s "$TMP" ] || die "下载文件为空。"
+if [ "$SOURCE" = "gitcode" ]; then
+    command -v gzip >/dev/null 2>&1 || die "缺少 gzip，无法解压下载包。"
+    curl -fL --progress-bar -o "${TMP}.gz" "$DL" || die "下载失败，请检查网络或版本号。"
+    [ -s "${TMP}.gz" ] || die "下载文件为空。"
+    gzip -dc "${TMP}.gz" > "$TMP" || die "解压失败。"
+    rm -f "${TMP}.gz"
+else
+    curl -fL --progress-bar -o "$TMP" "$DL" || die "下载失败，请检查网络或版本号。"
+    [ -s "$TMP" ] || die "下载文件为空。"
+fi
 chmod 755 "$TMP"
 
 if [ "$EXISTING" = "1" ]; then
