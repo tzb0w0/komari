@@ -18,6 +18,14 @@
 curl -fsSL https://raw.githubusercontent.com/tzb0w0/komari/main/install.sh | bash
 ```
 
+**国内服务器（GitCode 源，直连无需代理）**：
+
+```bash
+curl -fsSL https://gitcode.com/tzb/komari/raw/main/install.sh | bash -s -- --source gitcode
+```
+
+GitCode 镜像仓库：服务端 <https://gitcode.com/tzb/komari>、探针 <https://gitcode.com/tzb/komari-agent>，发布资产与 GitHub 同步（Linux amd64 / arm64）。镜像源可用 `--source gitcode` 切换，默认仍为 GitHub。
+
 脚本行为：下载 `releases/latest` 的预编译二进制 → 安装为 systemd 服务 → 启动 → 打印访问地址。已安装时自动走升级流程（见第三节）。
 
 | 默认值 | 内容 |
@@ -141,6 +149,13 @@ sudo systemctl restart komari
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tzb0w0/komari-agent/main/install.sh | bash -s -- \
   -e http://<面板IP>:25774 --auto-discovery "<自动发现密钥>"
+```
+
+国内机器改用 GitCode 源（脚本与二进制都走 GitCode）：
+
+```bash
+curl -fsSL https://gitcode.com/tzb/komari-agent/raw/main/install.sh | bash -s -- \
+  --install-source gitcode -e http://<面板IP>:25774 --auto-discovery "<自动发现密钥>"
 ```
 
 也可在面板手动创建节点后用 token 方式：`-e http://<面板IP>:25774 -t "<TOKEN>"`。安装脚本的非 `--install*` 参数会原样传给探针二进制。
