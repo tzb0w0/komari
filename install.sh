@@ -8,6 +8,7 @@
 #   --port N        监听端口，默认 25774
 #   --dir PATH      安装目录，默认 /opt/komari
 #   --version TAG   指定版本，默认 latest
+#   --source NAME   下载源：github（默认）/ gitcode（国内推荐）
 #   --no-start      只安装不启动
 #   --help
 #
@@ -15,7 +16,9 @@
 # ============================================================
 set -euo pipefail
 
-REPO="tzb0w0/komari"
+REPO_GITHUB="tzb0w0/komari"
+REPO_GITCODE="tzb/komari"
+SOURCE="github"
 INSTALL_DIR="/opt/komari"
 PORT="25774"
 VERSION="latest"
@@ -26,6 +29,7 @@ while [ $# -gt 0 ]; do
         --port)     PORT="${2:?--port 需要端口号}"; shift 2 ;;
         --dir)      INSTALL_DIR="${2:?--dir 需要路径}"; shift 2 ;;
         --version)  VERSION="${2:?--version 需要标签}"; shift 2 ;;
+        --source)   SOURCE="${2:?--source 需要来源（github/gitcode）}"; shift 2 ;;
         --no-start) NO_START="1"; shift ;;
         -h|--help)  sed -n '2,20p' "$0"; exit 0 ;;
         *) echo "未知参数: $1（--help 查看用法）" >&2; exit 2 ;;
@@ -47,10 +51,16 @@ case "$(uname -m)" in
     *) die "暂不支持的架构：$(uname -m)（目前提供 amd64 / arm64）" ;;
 esac
 
+case "$SOURCE" in
+    github)  BASE="https://github.com"; REPO="$REPO_GITHUB" ;;
+    gitcode) BASE="https://gitcode.com"; REPO="$REPO_GITCODE" ;;
+    *) die "不支持的下载源：${SOURCE}（可选 github / gitcode）" ;;
+esac
+
 if [ "$VERSION" = "latest" ]; then
-    DL="https://github.com/${REPO}/releases/latest/download/komari-linux-${ARCH}"
+    DL="${BASE}/${REPO}/releases/latest/download/komari-linux-${ARCH}"
 else
-    DL="https://github.com/${REPO}/releases/download/${VERSION}/komari-linux-${ARCH}"
+    DL="${BASE}/${REPO}/releases/download/${VERSION}/komari-linux-${ARCH}"
 fi
 
 BIN="${INSTALL_DIR}/komari"
