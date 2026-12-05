@@ -57,6 +57,14 @@ case "$SOURCE" in
     *) die "不支持的下载源：${SOURCE}（可选 github / gitcode）" ;;
 esac
 
+# GitCode 不提供 /releases/latest/download 直链，先查 API 拿最新 tag 再拼固定版本地址。
+if [ "$SOURCE" = "gitcode" ] && [ "$VERSION" = "latest" ]; then
+    VERSION="$(curl -fsSL "https://api.gitcode.com/api/v5/repos/${REPO}/releases/latest" \
+        | sed -n 's/.*"tag_name":"\([^"]*\)".*/\1/p' | head -n1)"
+    [ -n "$VERSION" ] || die "无法获取 GitCode 最新版本号，请改用 --version 指定或换 --source github"
+    info "GitCode 最新版本：${VERSION}"
+fi
+
 if [ "$VERSION" = "latest" ]; then
     DL="${BASE}/${REPO}/releases/latest/download/komari-linux-${ARCH}"
 else
