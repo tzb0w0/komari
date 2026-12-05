@@ -165,6 +165,9 @@ type PingParams struct {
 	Name   string `json:"ping_task_name,omitempty"`
 	Type   string `json:"ping_type"`
 	Target string `json:"ping_target"`
+	// RouteTarget 是后台配置的「线路检测 IP」，只用于回程线路探测。
+	// 旧探针会忽略该字段。
+	RouteTarget string `json:"route_target,omitempty"`
 }
 
 type MessageParams struct {

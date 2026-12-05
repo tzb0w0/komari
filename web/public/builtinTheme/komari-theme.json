@@ -2,7 +2,7 @@
   "name": "Komari Glass（含线路/重传）",
   "short": "GlassCustom",
   "description": "基于 Komari Glass 的定制版：新增当前线路与 TCP 重传测试，移除终端相关入口。",
-  "version": "1.2.7-custom.17",
+  "version": "1.2.7-custom.18",
   "author": "mengying / customized",
   "url": "https://github.com/imengying/Komari-Glass",
   "preview": "dist/preview.png",
@@ -125,6 +125,45 @@
         "help": {
           "zh-CN": "仅在启用三网延迟后生效。",
           "en": "Only used when carrier ping is enabled."
+        }
+      },
+      {
+        "key": "routeProbeTelecom",
+        "name": {
+          "zh-CN": "线路检测 IP（电信）",
+          "en": "Route Probe IP (Telecom)"
+        },
+        "type": "string",
+        "default": "202.96.128.86",
+        "help": {
+          "zh-CN": "回程线路固定探测这个地址，与监控任务的目标无关（监控目标常是 CDN 域名，路径太短判不出线路）。留空使用默认值。",
+          "en": "Return-path probe always targets this address, independent of the monitoring task target."
+        }
+      },
+      {
+        "key": "routeProbeUnicom",
+        "name": {
+          "zh-CN": "线路检测 IP（联通）",
+          "en": "Route Probe IP (Unicom)"
+        },
+        "type": "string",
+        "default": "210.21.196.6",
+        "help": {
+          "zh-CN": "同上，联通目标使用。默认广东联通。",
+          "en": "Used for Unicom tasks. Defaults to Guangdong Unicom."
+        }
+      },
+      {
+        "key": "routeProbeMobile",
+        "name": {
+          "zh-CN": "线路检测 IP（移动）",
+          "en": "Route Probe IP (Mobile)"
+        },
+        "type": "string",
+        "default": "211.136.192.6",
+        "help": {
+          "zh-CN": "同上，移动目标使用。默认广东移动。",
+          "en": "Used for Mobile tasks. Defaults to Guangdong Mobile."
         }
       },
       {

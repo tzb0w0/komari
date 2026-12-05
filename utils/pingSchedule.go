@@ -57,6 +57,8 @@ func (m *PingTaskManager) Reload(pingTasks []models.PingTask) error {
 
 // executePingTask 执行单个PingTask
 func executePingTask(ctx context.Context, task models.PingTask) {
+	// 线路探测固定走配置的三网 IP，与监控目标解耦（目标可能是 CDN 域名）
+	routeTarget := RouteProbeTarget(task.Name)
 	for _, clientUUID := range targetPingClientUUIDs(task) {
 		select {
 		case <-ctx.Done():
@@ -66,7 +68,10 @@ func executePingTask(ctx context.Context, task models.PingTask) {
 			// Context is still active, continue.
 		}
 
-		agent_runtime.DispatchPing(clientUUID, v2.PingParams{TaskID: task.Id, Name: task.Name, Type: task.Type, Target: task.Target})
+		agent_runtime.DispatchPing(clientUUID, v2.PingParams{
+			TaskID: task.Id, Name: task.Name, Type: task.Type, Target: task.Target,
+			RouteTarget: routeTarget,
+		})
 	}
 }
 
